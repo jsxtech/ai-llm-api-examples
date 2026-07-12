@@ -1,6 +1,7 @@
-import cohere
 import os
 import sys
+
+import cohere
 
 
 def main():
@@ -9,12 +10,17 @@ def main():
         sys.exit("Error: COHERE_API_KEY environment variable not set")
 
     try:
-        client = cohere.Client(api_key=api_key)
+        client = cohere.ClientV2(api_key=api_key)
         response = client.chat(
             model="command-r-plus",
-            message="Summarize the pros and cons of microservices architecture in bullet points.",
+            messages=[
+                {
+                    "role": "user",
+                    "content": "Summarize the pros and cons of microservices architecture in bullet points.",
+                },
+            ],
         )
-        print(response.text)
+        print(response.message.content[0].text)
     except Exception as e:
         sys.exit(f"Error: {e}")
 

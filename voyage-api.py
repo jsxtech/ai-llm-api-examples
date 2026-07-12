@@ -1,6 +1,7 @@
-import voyageai
 import os
 import sys
+
+import voyageai
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
             model="voyage-2",
         )
         for i, embedding in enumerate(result.embeddings):
-            print(f"Text {i+1}: {len(embedding)} dimensions")
+            print(f"Text {i + 1}: {len(embedding)} dimensions")
     except Exception as e:
         sys.exit(f"Error: {e}")
 

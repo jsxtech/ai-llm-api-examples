@@ -126,7 +126,7 @@ AI hardware company with wafer-scale chips enabling extremely fast inference. Of
 ## Setup
 
 ```bash
-pip install openai anthropic google-generativeai groq mistralai cohere requests replicate boto3 ai21 voyageai
+pip install -r requirements.txt
 ```
 
 ## Usage

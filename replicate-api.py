@@ -1,6 +1,7 @@
-import replicate
 import os
 import sys
+
+import replicate
 
 
 def main():
@@ -9,7 +10,8 @@ def main():
         sys.exit("Error: REPLICATE_API_TOKEN environment variable not set")
 
     try:
-        output = replicate.run(
+        client = replicate.Client(api_token=api_token)
+        output = client.run(
             "meta/meta-llama-3-70b-instruct",
             input={"prompt": "Write a one-paragraph explanation of how neural networks learn."},
         )

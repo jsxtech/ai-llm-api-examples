@@ -1,6 +1,7 @@
-from openai import OpenAI
 import os
 import sys
+
+from openai import OpenAI
 
 
 def main():

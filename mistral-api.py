@@ -1,6 +1,7 @@
-from mistralai import Mistral
 import os
 import sys
+
+from mistralai import Mistral
 
 
 def main():
@@ -16,7 +17,7 @@ def main():
                 {
                     "role": "user",
                     "content": "Write a Python function to find the longest common subsequence of two strings.",
-                }
+                },
             ],
         )
         print(response.choices[0].message.content)

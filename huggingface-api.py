@@ -1,6 +1,7 @@
-import requests
 import os
 import sys
+
+import requests
 
 API_URL = "https://api-inference.huggingface.co/models/facebook/bart-large-mnli"
 
@@ -10,7 +11,7 @@ def classify_text(text, headers):
         "inputs": text,
         "parameters": {"candidate_labels": ["bug report", "feature request", "billing issue"]},
     }
-    response = requests.post(API_URL, headers=headers, json=payload)
+    response = requests.post(API_URL, headers=headers, json=payload, timeout=30)
     response.raise_for_status()
     return response.json()
 

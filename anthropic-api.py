@@ -1,6 +1,7 @@
-import anthropic
 import os
 import sys
+
+import anthropic
 
 
 def main():
@@ -17,7 +18,7 @@ def main():
                 {
                     "role": "user",
                     "content": "What are the top 5 design patterns every developer should know? Be concise.",
-                }
+                },
             ],
         )
         print(message.content[0].text)

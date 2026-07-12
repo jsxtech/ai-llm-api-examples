@@ -1,6 +1,7 @@
-from openai import OpenAI
 import os
 import sys
+
+from openai import OpenAI
 
 
 def main():
@@ -16,7 +17,7 @@ def main():
                 {
                     "role": "user",
                     "content": "Compare REST and GraphQL APIs in a concise table format.",
-                }
+                },
             ],
         )
         print(response.choices[0].message.content)

@@ -1,5 +1,6 @@
-import requests
 import sys
+
+import requests
 
 
 def main():
@@ -8,9 +9,15 @@ def main():
             "http://localhost:11434/api/chat",
             json={
                 "model": "llama3",
-                "messages": [{"role": "user", "content": "What is the difference between a stack and a queue?"}],
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": "What is the difference between a stack and a queue?",
+                    }
+                ],
                 "stream": False,
             },
+            timeout=60,
         )
         response.raise_for_status()
         print(response.json()["message"]["content"])

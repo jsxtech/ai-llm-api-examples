@@ -1,6 +1,7 @@
-from openai import OpenAI
 import os
 import sys
+
+from openai import OpenAI
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
                 {
                     "role": "user",
                     "content": "Explain the difference between concurrency and parallelism in 3 sentences.",
-                }
+                },
             ],
             model="gpt-4o-mini",
         )

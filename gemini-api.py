@@ -1,6 +1,7 @@
-import google.generativeai as genai
 import os
 import sys
+
+import google.generativeai as genai
 
 
 def main():
@@ -8,17 +9,12 @@ def main():
     if not api_key:
         sys.exit("Error: GEMINI_API_KEY environment variable not set")
 
-    genai.configure(api_key=api_key)
-    model = genai.GenerativeModel("gemini-1.5-flash")
-
-    prompt = """
-Extract all the technical requirements from the following messy meeting transcript.
-Format the output as a JSON list.
-[Insert Transcript]
-"""
-
     try:
-        response = model.generate_content(prompt)
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel("gemini-1.5-flash")
+        response = model.generate_content(
+            "Explain the difference between compiled and interpreted languages with examples of each.",
+        )
         print(response.text)
     except Exception as e:
         sys.exit(f"Error: {e}")

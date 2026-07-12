@@ -1,6 +1,7 @@
-import ai21
 import os
 import sys
+
+import ai21
 
 
 def main():
@@ -12,7 +13,12 @@ def main():
         client = ai21.AI21Client(api_key=api_key)
         response = client.chat.completions.create(
             model="jamba-1.5-mini",
-            messages=[{"role": "user", "content": "What are the SOLID principles in software engineering?"}],
+            messages=[
+                {
+                    "role": "user",
+                    "content": "What are the SOLID principles in software engineering?",
+                }
+            ],
         )
         print(response.choices[0].message.content)
     except Exception as e:

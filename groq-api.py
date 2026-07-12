@@ -1,6 +1,7 @@
-from groq import Groq
 import os
 import sys
+
+from groq import Groq
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
                 {
                     "role": "user",
                     "content": "Write a fast python script to sort a list of dictionaries by a specific key.",
-                }
+                },
             ],
             model="llama3-8b-8192",
         )

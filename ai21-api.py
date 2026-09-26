@@ -1,7 +1,7 @@
 import os
 import sys
 
-import ai21
+from ai21 import AI21Client
 
 
 def main():
@@ -10,9 +10,9 @@ def main():
         sys.exit("Error: AI21_API_KEY environment variable not set")
 
     try:
-        client = ai21.AI21Client(api_key=api_key)
+        client = AI21Client(api_key=api_key)
         response = client.chat.completions.create(
-            model="jamba-1.5-mini",
+            model="jamba-mini",
             messages=[
                 {
                     "role": "user",

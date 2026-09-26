@@ -21,7 +21,7 @@ A collection of Python scripts demonstrating how to call various AI provider API
 | `azure-openai-api.py` | Azure OpenAI | gpt-4o-mini | `AZURE_OPENAI_ENDPOINT` + `AZURE_OPENAI_API_KEY` |
 | `replicate-api.py` | Replicate | meta-llama-3-70b-instruct | `REPLICATE_API_TOKEN` |
 | `ollama-api.py` | Ollama (local) | llama3 | None (local server) |
-| `sambanova-api.py` | SambaNova | Llama-3.1-405B-Instruct | `SAMBANOVA_API_KEY` |
+| `sambanova-api.py` | SambaNova | Meta-Llama-3.1-405B-Instruct | `SAMBANOVA_API_KEY` |
 | `ai21-api.py` | AI21 Labs | jamba-1.5-mini | `AI21_API_KEY` |
 | `voyage-api.py` | Voyage AI | voyage-2 (embeddings) | `VOYAGE_API_KEY` |
 | `cerebras-api.py` | Cerebras | llama3.1-70b | `CEREBRAS_API_KEY` |

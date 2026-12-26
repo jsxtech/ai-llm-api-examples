@@ -15,7 +15,8 @@ def main():
     try:
         client = AzureOpenAI(azure_endpoint=endpoint, api_key=api_key, api_version="2024-02-01")
         response = client.chat.completions.create(
-            model="gpt-4o-mini",
+            # Azure routes requests by deployment name.
+            model=os.environ.get("AZURE_OPENAI_DEPLOYMENT") or "gpt-4o-mini",
             messages=[
                 {
                     "role": "user",
@@ -23,7 +24,11 @@ def main():
                 },
             ],
         )
-        print(response.choices[0].message.content)
+        # A filtered completion can have no printable text.
+        content = response.choices[0].message.content if response.choices else None
+        if not content or not content.strip():
+            sys.exit("Error: No text returned. Check the model and content filters.")
+        print(content)
     except Exception as e:
         sys.exit(f"Error: {e}")
 

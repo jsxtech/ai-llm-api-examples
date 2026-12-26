@@ -15,7 +15,11 @@ def main():
             model="Meta-Llama-3.1-405B-Instruct",
             messages=[{"role": "user", "content": "What is the difference between TCP and UDP?"}],
         )
-        print(response.choices[0].message.content)
+        # A filtered completion can have no printable text.
+        content = response.choices[0].message.content if response.choices else None
+        if not content or not content.strip():
+            sys.exit("Error: No text returned. Check the model and content filters.")
+        print(content)
     except Exception as e:
         sys.exit(f"Error: {e}")
 

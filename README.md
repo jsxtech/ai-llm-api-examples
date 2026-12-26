@@ -136,10 +136,15 @@ export OPENAI_API_KEY="your-key"
 python openai-api.py
 ```
 
-For Ollama, start the local server first:
+For Azure OpenAI, set `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY`.
+Set `AZURE_OPENAI_DEPLOYMENT` to your deployment name if it differs from `gpt-4o-mini`.
+
+The OpenAI SDK examples and Ollama exit with an error if the reply contains no text.
+
+For Ollama, run `ollama serve` in one terminal. In another terminal, download the model and run the example:
 
 ```bash
-ollama serve
+ollama pull llama3
 python ollama-api.py
 ```
 
